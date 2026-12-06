@@ -1,6 +1,6 @@
 // UK Departure Board - slim case for the Elecrow CrowPanel Basic 7" (DIS08070H)
 // Styled on the platform boards: a thin, plain flat black frame and a snap-fit front with no
-// visible fixings. (Set front_text = true for the older raised headings and "Departures" strip.)
+// visible fixings.
 //
 // One case (bezel + tray) with a back panel that snaps into the back:
 //   "cover"      - the plain back cover, for standing it on a desk with the two feet
@@ -20,9 +20,6 @@
 // of parts behind it. USB-C sits on the LEFT short edge (seen from the front), centred,
 // about 3 mm behind the PCB front. The PCB has M3 holes 3.5 mm in from each corner.
 // Check these on your board before a full print - print the "fit" part first.
-//
-// Fonts: Inter Bold for the headings, DotGothic16 for the preview rows.
-// Both SIL Open Font License, loaded from this folder.
 
 /* [Part] */
 part = "all"; // [all, bezel, tray, cover, wall_panel, foot, fit]
@@ -46,9 +43,6 @@ wall = 1.8;         // outer walls (4 lines with a 0.4 mm nozzle; thinner side b
 back_t = 2.8;       // back panel (deep enough for the back cover rebate)
 bezel_t = 3.0;      // front frame
 gap_behind = 0.5;   // free space behind the board (take it up with thin foam pads)
-front_text = false; // raised headings and "Departures" strip on the front frame (the screen shows its own headings now)
-header_extra = front_text ? 6.0 : 0.0;  // room above the board: heading band (if any); magnets/screws add their own
-footer_extra = front_text ? 10.0 : 0.0; // room below the board: "Departures" strip (if any); magnets/screws add their own
 plug_room = 0.0;    // extra room below the board (v2.0 had 6 mm for a speaker plug; the board has no speaker now)
 corner_r = 1.5;     // outer corner radius (the real boards are nearly square)
 back_chamfer = 3.5; // bevel round the back edge so the case looks thinner from the side. Keep it under
@@ -112,23 +106,6 @@ screw_head_d = 6.4;
 pilot_d = 2.6;
 block_w = 12;       // width of the corner blocks inside the tray
 
-/* [Lettering] */
-heading_font = "Inter:style=Bold";
-heading_size = 4.8;
-footer_text = "Departures"; // "" for none
-footer_size = 6.0;
-letter_h = 0.8;       // how far the lettering stands proud, for painting
-show_expected = true;
-expected_label = "Expt";  // "Expected" fits too, but sits tight against "Plat"
-// Column positions in mm from the left edge of the lit area, from the firmware
-// at 0.1923 mm per pixel: time x18, destination x130, platform right edge x610,
-// expected right edge x784 (normal text size).
-col_time = 18 * 0.1923;
-col_dest = 130 * 0.1923;
-col_plat_r = 610 * 0.1923;
-col_exp_r = 784 * 0.1923;
-preview_rows = true;  // draw sample departures in the "all" preview
-
 /* [Stand] */
 tilt = 12;          // lean back, degrees
 foot_w = 30;        // foot width (room for a 2p coin or M10 washer)
@@ -141,15 +118,12 @@ weight_d = 26.5;    // its diameter: fits a stack of 2p coins (25.9 mm) or M10 w
 weight_depth = 4.5;
 
 $fn = 48;
-use <Inter-Bold.otf>
-use <DotGothic16-Regular.ttf>
-dot_font = "DotGothic16";
 
 // ---------- derived ----------
 in_w = board_w + 2 * clr + (usb_side != "none" && usb_mode == "bay" ? 2 * bay_w : 0);
 // magnets and screws need corner blocks above and below the board, so they keep at least 6 mm
-hdr_x = fixing == "snap" ? header_extra : max(header_extra, 6.0);
-ftr_x = (fixing == "snap" ? footer_extra : max(footer_extra, 6.0)) + plug_room;
+hdr_x = fixing == "snap" ? 0 : 6.0;
+ftr_x = (fixing == "snap" ? 0 : 6.0) + plug_room;
 in_h = board_h + 2 * clr + hdr_x + ftr_x;
 in_y0 = -(board_h / 2 + clr) - ftr_x;   // inner bottom (board centre = origin)
 in_cy = in_y0 + in_h / 2;
@@ -180,27 +154,7 @@ module rrect(w, h, r, cx = 0, cy = 0) {
 module outline(grow = 0) rrect(out_w + 2 * grow, out_h + 2 * grow, max(0.5, corner_r + grow), 0, out_cy);
 
 // ---------- bezel (z = 0 back face, z = bezel_t front face) ----------
-cap_k = 0.505;   // half of Inter Bold's capital height, as a fraction of the text size
-module lettering() {
-  if (front_text) {
-    // centre the capitals between the window's front edge and the bezel's own edge
-    // (with the snap fit the rim round the bezel reads as a separate frame line)
-    plate_top = fixing == "snap" ? in_y0 + in_h - snap_gap : out_top;
-    hy = (win_top + win_chamfer + plate_top) / 2 - heading_size * cap_k;
-    translate([0, hy]) {
-        translate([aa_x0 + col_time, 0]) text("Time", size = heading_size, font = heading_font);
-        translate([aa_x0 + col_dest, 0]) text("Destination", size = heading_size, font = heading_font);
-        translate([aa_x0 + col_plat_r, 0]) text("Plat", size = heading_size, font = heading_font, halign = "right");
-        if (show_expected)
-            translate([aa_x0 + col_exp_r, 0]) text(expected_label, size = heading_size, font = heading_font, halign = "right");
-    }
-    if (footer_text != "")
-        translate([aa_dx + win_dx, (win_bot - win_chamfer + (fixing == "snap" ? in_y0 + snap_gap : out_y0)) / 2 - footer_size * cap_k])
-            text(footer_text, size = footer_size, font = heading_font, halign = "center", valign = "baseline");
-  }
-}
-
-module bezel(t = bezel_t, decor = true) {
+module bezel(t = bezel_t) {
     difference() {
         if (fixing == "snap") {
             linear_extrude(t) rrect(in_w - 2 * snap_gap, in_h - 2 * snap_gap, 0.6, 0, in_cy);
@@ -221,7 +175,6 @@ module bezel(t = bezel_t, decor = true) {
             }
         }
     }
-    if (decor) translate([0, 0, t - 0.01]) linear_extrude(letter_h) lettering();
 }
 
 // ---------- tray (z = 0 back face, open front at z = tray_d) ----------
@@ -436,29 +389,12 @@ module wall_panel_print() translate([0, 0, wp_t]) wall_panel();
 module wall_preview() rotate([90, 0, 0]) translate([0, -out_cy, 0]) case_body();
 
 // ---------- preview ----------
-module sample_rows() {
-    px = 0.1923;
-    rows = [["11:32", "London Paddington", "10", "On time"],
-            ["11:33", "Castle Cary", "8", "On time"],
-            ["11:34", "Gatwick Airport", "4", "On time"],
-            ["11:39", "Basingstoke", "2", "11:42"]];
-    for (i = [0 : len(rows) - 1]) {
-        y = aa_dy + aa_h / 2 - (24 + i * 84) * px;
-        r = rows[i];
-        translate([aa_x0 + 18 * px, y]) text(r[0], size = 4.4, font = dot_font, valign = "top");
-        translate([aa_x0 + 130 * px, y]) text(r[1], size = 4.4, font = dot_font, valign = "top");
-        translate([aa_x0 + 610 * px, y]) text(r[2], size = 4.4, font = dot_font, halign = "right", valign = "top");
-        translate([aa_x0 + 784 * px, y]) text(r[3], size = 4.4, font = dot_font, halign = "right", valign = "top");
-    }
-}
 module case_body() {
     color("#161616") render() tray();
     if (preview == "wall") color("#1b1b1b") wall_panel();
     else if (preview == "feet") color("#1b1b1b") back_cover();
-    color("#1e1e1e") translate([0, 0, tray_d]) bezel(decor = false);
-    color("#f4f4f4") translate([0, 0, tray_d + bezel_t - 0.01]) linear_extrude(letter_h) lettering();
+    color("#1e1e1e") translate([0, 0, tray_d]) bezel();
     color("#070707") translate([aa_dx, aa_dy, tray_d - 0.1]) linear_extrude(0.1) square([aa_w + 4, aa_h + 4], center = true);
-    if (preview_rows) color("#ffb000") translate([0, 0, tray_d - 0.05]) linear_extrude(0.06) sample_rows();
 }
 module on_stand() {
     // world: x = across, y = front to back, z = up
@@ -470,7 +406,7 @@ module on_stand() {
 }
 
 if (part == "bezel") bezel();
-else if (part == "fit") bezel(t = 1.0, decor = false);
+else if (part == "fit") bezel(t = 1.0);
 else if (part == "tray") tray();
 else if (part == "foot") foot_print();
 else if (part == "cover") back_cover();

@@ -72,7 +72,6 @@ All the settings are in `departure-board-case.scad` (or the OpenSCAD Customizer)
 - **Window position:** the screen's lit area isn't centred on the board, so the window is moved to match: `win_dx` (sideways, + = right) and `aa_dy` (up and down, + = up). If a thin black strip shows on one side, move the window towards that side by about the strip's width.
 - **Feet:** `tilt` is how far they lean the screen back (12°). `weight_pocket = true` adds a pocket underneath for 2p coins or M10 washers. It's off because it prints as a bridge.
 - **Wall panel:** `wp_t` (thickness), `wp_kh_x` and `wp_kh_y` (keyhole positions).
-- `front_text = true` adds raised **Time / Destination / Plat / Expt** headings to the frame.
 
 ## Board dimensions used
 
@@ -87,5 +86,3 @@ All the settings are in `departure-board-case.scad` (or the OpenSCAD Customizer)
 - **2.3:** first version tested on a real board. The window is moved to line up with the screen's lit area, and the bezel, back cover and wall panel fit more firmly (0.05 mm gaps instead of 0.2 mm).
 - **2.2:** desk feet or wall panel only, with flat-bottomed feet whose floor follows the tilt under the case.
 - **2.1 and earlier:** designs with a stand and a speaker pocket, from when the board had a built-in speaker.
-
-The fonts (Inter Bold, DotGothic16) are licensed under the SIL Open Font License (`OFL-*.txt`).
