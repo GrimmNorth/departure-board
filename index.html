@@ -34,10 +34,12 @@
 <body>
 <h1><img src="docs/logo/logo.svg" alt="">UK Departure Board</h1>
 <p>A live UK train departure board for the <strong>Elecrow CrowPanel Basic 7.0&quot; (ESP32-S3)</strong>, fed by Home Assistant.</p>
-<img class="shot" src="docs/screenshots/board.png" alt="The departure board showing live departures from Manchester Piccadilly">
+<img class="shot" src="case/images/departure-board-case.jpg" alt="The departure board in its 3D-printed case on a desk">
 <div class="grid">
+  <figure><figcaption>Live departures</figcaption><img class="shot" src="docs/screenshots/board.png" alt="The departure board showing live departures from Manchester Piccadilly"></figure>
   <figure><figcaption>Tap a train for its details</figcaption><img class="shot" src="docs/screenshots/nr-detail.png" alt="Train detail page"></figure>
   <figure><figcaption>London Underground and DLR</figcaption><img class="shot" src="docs/screenshots/tfl-page1.png" alt="London Underground board"></figure>
+  <figure><figcaption>Eight themes</figcaption><img class="shot" src="docs/screenshots/theme-daylight.png" alt="The board in the Daylight theme"></figure>
 </div>
 <ul>
   <li>National Rail, London Underground and DLR</li>
@@ -47,9 +49,10 @@
   <li>Eight themes and four layouts</li>
   <li>Favourite trains, with phone alerts when they're late</li>
   <li>Optional station-style announcements on a speaker you already have in Home Assistant</li>
+  <li>An optional <a href="https://github.com/GrimmNorth/departure-board/tree/main/case">3D-printed case</a> that stands on a desk or hangs on the wall</li>
   <li>Updates itself overnight (re-import the blueprint when the release notes say so)</li>
 </ul>
-<p><small><strong>You need:</strong> the CrowPanel 7&quot;, Home Assistant 2026.11 or newer, and a free National Rail Darwin token for My Rail Commute (step 4).</small></p>
+<p><small><strong>You need:</strong> the CrowPanel 7&quot;, Home Assistant 2026.11 or newer, and a free National Rail API key from the <a href="https://raildata.org.uk/">Rail Data Marketplace</a> for My Rail Commute (step 4; <a href="https://github.com/adamf83/my-rail-commute#national-rail-api-key">how to get one</a>).</small></p>
 
 <div class="box">
   <p><strong>1. Install the firmware.</strong> Use Chrome or Edge on a computer, with the board plugged in by USB.</p>
@@ -80,7 +83,7 @@
   </ol>
 </div>
 
-<p><small>Settings, themes and troubleshooting: <a href="https://github.com/GrimmNorth/departure-board#readme">GitHub</a>. Not affiliated with National Rail, TfL or Elecrow.</small></p>
+<p><small>Settings, themes, the 3D-printed case and troubleshooting: <a href="https://github.com/GrimmNorth/departure-board#readme">GitHub</a>. Not affiliated with National Rail, TfL or Elecrow.</small></p>
 <script>
 (function () {
   // The board's own entity names, longest first, so "restart_in_safe_mode" wins over "restart".
