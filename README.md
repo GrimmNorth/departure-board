@@ -2,7 +2,7 @@
 
 A live UK train departure board for the **Elecrow CrowPanel Basic 7.0"** (ESP32-S3, 800x480, touch), fed by Home Assistant. National Rail, London Underground and DLR. Install it from your browser and connect it with a ready-made automation: no ESPHome or YAML needed.
 
-<img src="docs/screenshots/board.png" width="600" alt="The departure board showing live departures from Manchester Piccadilly">
+<img src="case/images/departure-board-case.jpg" height="300" alt="The departure board in its 3D-printed case on a desk"> <img src="docs/screenshots/board.png" height="300" alt="The departure board showing live departures from Manchester Piccadilly">
 
 🌐 **Install page:** https://grimmnorth.github.io/departure-board/
 
@@ -109,7 +109,9 @@ Paste [`dashboard/departure-board.yaml`](dashboard/departure-board.yaml) into th
 ## 🖨️ 3D-printed case (optional)
 A plain black frame styled on UK platform departure boards, with a snap-on front and no visible fixings. Stand it on a desk with two small feet, or hang it on the wall with a slim back panel.
 
-![The board in its case](case/images/departure-board-case.jpg)
+| On a desk | On the wall |
+|---|---|
+| ![On its feet, from behind](case/images/preview-feet_back.png) | ![Wall panel, from behind](case/images/preview-wall_back.png) |
 
 The desk version is five parts (tray, front frame, back cover and two feet), about 130 g of PLA with no supports, plus 4 M3 screws for the board. The STL files, print settings and assembly steps are in the [case folder](case/).
 
