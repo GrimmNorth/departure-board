@@ -12,6 +12,7 @@ A live UK train departure board for the **Elecrow CrowPanel Basic 7.0"** (ESP32-
 - **My Rail Commute** from the Marketplace (Settings > Marketplace), with a free National Rail API key from the [Rail Data Marketplace](https://raildata.org.uk/). [My Rail Commute's guide](https://github.com/adamf83/my-rail-commute#national-rail-api-key) shows how to get one
 - For Tube / DLR: **London TfL** from the Marketplace
 - Optional, for announcements: a speaker you already have in Home Assistant (e.g. a Google Nest Mini, a WiiM or a Sonos)
+- Optional: a 3D printer, for the [case](case/)
 
 ## 🚀 Setup
 1. **Install the firmware.** Open the [install page](https://grimmnorth.github.io/departure-board/) in Chrome or Edge on a computer, plug the board in by USB and click Install.
@@ -105,6 +106,13 @@ Paste [`dashboard/departure-board.yaml`](dashboard/departure-board.yaml) into th
 - **Screenshots:** open `http://<board-ip>/screenshot.png` (also on the board's *Screenshot* sensor).
 </details>
 
+## 🖨️ 3D-printed case (optional)
+A plain black frame styled on UK platform departure boards, with a snap-on front and no visible fixings. Stand it on a desk with two small feet, or hang it on the wall with a slim back panel.
+
+![The board in its case](case/images/departure-board-case.jpg)
+
+The desk version is five parts (tray, front frame, back cover and two feet), about 130 g of PLA with no supports, plus 4 M3 screws for the board. The STL files, print settings and assembly steps are in the [case folder](case/).
+
 ## 🔄 Updates
 - **Firmware** updates itself at about 03:00 (*Install updates automatically*). Turn that off to update by hand from Settings > Updates or the orange arrow. Set *Update channel* to *Beta* for test versions.
 - **The blueprint** doesn't update itself. When a release needs the new one, the board's About page and *Blueprint* sensor say so. To update: Settings > Automations & scenes > Blueprints > UK Departure Board > ⋮ > Re-import blueprint. Your settings are kept.
@@ -130,7 +138,6 @@ To release, go to **Actions > Release > Run workflow**: choose **beta** with a v
 ## 💡 Ideas for the future
 Things that might come next. Nothing here is promised. Each one links to its issue, where you can follow it or add a thumbs-up. Suggestions are welcome: [open an issue](https://github.com/GrimmNorth/departure-board/issues).
 
-- **[A 3D-printed case](https://github.com/GrimmNorth/departure-board/issues/64):** a platform-style frame that stands on a desk or hangs on the wall. Being test printed now.
 - **[Arrivals mode](https://github.com/GrimmNorth/departure-board/issues/65):** show trains arriving at the station, not just departing.
 - **[Next train home](https://github.com/GrimmNorth/departure-board/issues/66):** a journey view for a set route, including a change of train.
 - **[More rail networks](https://github.com/GrimmNorth/departure-board/issues/67):** trams, metros and underground systems beyond London (e.g. Metrolink, Tyne and Wear Metro, Glasgow Subway), wherever a Home Assistant integration provides the times.
