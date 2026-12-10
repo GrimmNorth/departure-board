@@ -24,7 +24,7 @@ esphome:
           auto c = id(backlight).turn_on(); c.set_brightness(b); c.set_transition_length(0); c.perform();
   project:
     name: "community.uk_departure_board"
-    version: "2.4.0"
+    version: "2.4.1"
   platformio_options:
     board_build.esp-idf.memory_type: qio_opi
     board_build.flash_mode: dio
@@ -217,8 +217,10 @@ api:
             for (int n = 1; n <= 10; n++) id(fav_check).execute(n);
             id(data_ms_stn) = millis();
 
+# Updates come only from the project's GitHub page (checked over HTTPS against the release's MD5).
+# No local-network updates: without a per-board password, anyone on the network could flash the board.
+# A release that doesn't start properly is rolled back to the previous one automatically.
 ota:
-  - platform: esphome
   - platform: http_request
 
 http_request:
@@ -235,17 +237,20 @@ wifi:
   reboot_timeout: 15min      # no Wi-Fi for 15 min = reboot
   power_save_mode: none      # steadier connection for an always-on display
   # Fallback hotspot: if the board can't join the network above it starts its own
-  # "Departure-Board" Wi-Fi so new details can be entered from a phone.
+  # "Departure-Board" Wi-Fi so new details can be entered from a phone. A new board starts it
+  # straight away; one that has been set up waits 10 minutes, so a router restart doesn't open it.
   ap:
     ssid: "Departure-Board"
+    ap_timeout: 10min
 
 captive_portal:
 
 # Lets the install page ask for Wi-Fi details right after flashing (over the USB cable).
 improv_serial:
 
-# After 5 failed starts in a row the board boots a minimal "safe mode" that can still
-# receive a fixed update, so a bad release never needs a USB cable to recover.
+# A new release that doesn't stay up for a minute is rolled back to the previous one by the
+# bootloader. After 5 failed starts in a row the board boots a minimal "safe mode"; if it ever
+# gets that far, re-install it from the install page over USB.
 safe_mode:
   num_attempts: 5
   reboot_timeout: 10min

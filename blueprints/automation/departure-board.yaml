@@ -451,8 +451,8 @@ actions:
               message: >-
                 {{ stn_name if stn_name else 'The board\'s station' }} hasn't sent any trains for {{ data_bad_for }} minutes.
                 {% if is_tfl %}Check the London TfL integration in Settings > Devices & services.{% else %}Check My Rail Commute in
-                Settings > Devices & services: if it shows an error, your National Rail Darwin token may have expired or been
-                mistyped, so reconfigure it with a new token.{% endif %}
+                Settings > Devices & services: if it shows an error, your National Rail API key may have expired or been
+                mistyped, so reconfigure it with a new key.{% endif %}
         else:
           - action: persistent_notification.dismiss
             continue_on_error: true

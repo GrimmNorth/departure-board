@@ -157,8 +157,16 @@ Thanks also to **[Elecrow](https://www.elecrow.com/)** for the CrowPanel 7.0" HM
 
 If you find this project useful, consider starring their repos too.
 
+## 🔒 Security
+The board is made for a home network. Worth knowing:
+- **Updates** come only from this project's GitHub page, over HTTPS and checked against each release's fingerprint. The board doesn't accept firmware over your network, and a release that doesn't start properly rolls back on its own.
+- **The Home Assistant connection isn't encrypted**, to keep setup simple. Anything on your network can see and change the board's settings, send it trains or reset it. Keep it on a network you trust, such as your home Wi-Fi or a separate network for smart devices, and never open it to the internet.
+- **The screenshot page** (`/screenshot.png`) can be opened by anything on your network. It only shows what's on the screen.
+- **The setup hotspot** (*Departure-Board*) has no password. A new board opens it straight away; once set up, the board only opens it after 10 minutes without Wi-Fi.
+
+Found a security problem? Please [open an issue](https://github.com/GrimmNorth/departure-board/issues).
+
 ## 📝 Notes
 - MIT licence. A hobby project, not affiliated with National Rail, TfL or Elecrow.
-- The board's API is unencrypted to keep setup simple, so keep it on your home network.
 - Train data comes from National Rail Darwin (via My Rail Commute) and TfL (via London TfL). Check their terms for your use.
 - Font: DotGothic16 (SIL Open Font License). `departure_board.h` includes the community USB-pin workaround for the CrowPanel touch bus.
