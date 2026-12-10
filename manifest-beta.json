@@ -1,16 +1,16 @@
 {
   "name": "UK Departure Board",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "releases/departure-board-2.4.0.factory.bin", "offset": 0 }
+        { "path": "releases/departure-board-2.4.1.factory.bin", "offset": 0 }
       ],
       "ota": {
-        "md5": "85abde440a9c01fa0e271b8c802974ec",
-        "path": "https://grimmnorth.github.io/departure-board/releases/departure-board-2.4.0.ota.bin",
-        "summary": "Announcements on Home Assistant speakers only; built-in speaker removed (it made the screen jitter)"
+        "md5": "cd6aaeb5b8ef6751b940086344b4e3f5",
+        "path": "https://grimmnorth.github.io/departure-board/releases/departure-board-2.4.1.ota.bin",
+        "summary": "Security: updates only from GitHub, setup hotspot waits 10 minutes"
       }
     }
   ]
