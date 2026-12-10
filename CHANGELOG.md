@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.4.1 - 2026-12-10 (beta)
 - Security: once the board has been set up, its setup hotspot (*Departure-Board*) only opens after 10 minutes without Wi-Fi, instead of 1 minute, so a router restart or a short Wi-Fi drop no longer opens it. A new board still opens it straight away
 - Security: the board no longer accepts firmware over the local network. Updates come only from the project's GitHub page, as before for everyone using the install page; anyone on your network could otherwise have installed their own firmware. A release that doesn't start properly still rolls back on its own. To install a test build by hand, use the install page and a USB cable
 - Blueprint: the "no trains" notification says *National Rail API key* instead of *Darwin token*, matching My Rail Commute
