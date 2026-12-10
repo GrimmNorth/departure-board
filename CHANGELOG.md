@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 - 2026-12-10 (beta)
+- Security: once the board has been set up, its setup hotspot (*Departure-Board*) only opens after 10 minutes without Wi-Fi, instead of 1 minute, so a router restart or a short Wi-Fi drop no longer opens it. A new board still opens it straight away
+- Security: the board no longer accepts firmware over the local network. Updates come only from the project's GitHub page, as before for everyone using the install page; anyone on your network could otherwise have installed their own firmware. A release that doesn't start properly still rolls back on its own. To install a test build by hand, use the install page and a USB cable
+- Blueprint: the "no trains" notification says *National Rail API key* instead of *Darwin token*, matching My Rail Commute
+
 ## 2.4.0 - 2026-11-20 (beta)
 - Announcements now play only on a speaker you already have in Home Assistant (e.g. a Google Nest Mini, a WiiM or a Sonos), picked in the automation. The board's built-in speaker support has been removed: whenever the board played sound itself, the screen jittered at the left edge, and nothing fixed that reliably. With announcements on a Home Assistant speaker, the screen stays steady
 - The chime plays on your speaker before each announcement
