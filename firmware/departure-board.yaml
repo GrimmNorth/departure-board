@@ -1825,7 +1825,7 @@ select:
     optimistic: true
     restore_value: true
     initial_option: "White"
-    options: ["Theme", "White"]
+    options: ["Theme", "White", "White + clock"]   # White: logo and station name; White + clock: the clocks too
   - platform: template
     name: "Font"
     id: font_select
@@ -2288,7 +2288,7 @@ display:
             {"A stop shown in white in the calling points: tap to pick one", "Minor or Major Delays in the footer, only when disrupted",
              "The logo in the footer", "Hidden, Icon only, or scroll along the footer every 2, 5 or 10 min",
              "Switch to the big clock after this long", "12 or 24 hour, with or without seconds",
-             "Footer text in the theme colour or white", "Temperature in the footer (pick a weather entity in the blueprint)"},
+             "Footer text in the theme colour or white, or the clock white too", "Temperature in the footer (pick a weather entity in the blueprint)"},
             {"Pick speakers in Home Assistant: Automations > UK Departure Board", "All trains, only delays, or only your favourite trains (hold a train)",
              "How loud announcements are on your speaker", "How long before each train's booked time",
              "A chime before each announcement", "Silent between Night starts and Night ends",
@@ -2336,7 +2336,7 @@ display:
             R = 3; band(R); lab(R, "Station messages"); { static const char *MN[5] = {"Hidden", "Icon only", "Every 2 min", "Every 5 min", "Every 10 min"}; cyc(R, MN[std::min(4, (int) id(msg_scroll).active_index().value_or(3))]); }
             R = 4; band(R); lab(R, "Clock screen after"); if (id(clock_after).state > 0) snprintf(buf, sizeof(buf), "%d min", (int) id(clock_after).state); else snprintf(buf, sizeof(buf), "Off"); pm(R, buf);
             R = 5; band(R); lab(R, "Clock"); { static const char *CN[4] = {"24 hour", "24h + secs", "12 hour", "12h + secs"}; cyc(R, CN[(id(clock_12h).state ? 2 : 0) + (id(show_seconds).state ? 1 : 0)]); }
-            R = 6; band(R); lab(R, "Footer colour"); cyc(R, id(footer_colour).active_index().value_or(0) == 1 ? "White" : "Theme");
+            R = 6; band(R); lab(R, "Footer colour"); { static const char *FC[3] = {"Theme", "White", "White + clock"}; cyc(R, FC[std::min(2, (int) id(footer_colour).active_index().value_or(0))]); }
             R = 7; band(R); lab(R, "Weather"); if (id(wx_temp).empty() && id(show_weather).state) val(R, grey, "Not set up"); else onoff(R, id(show_weather).state);
           }
           else if (pg == 4) {
@@ -2709,6 +2709,8 @@ display:
           if (fbw <= maxw) { s = t; return; }
         }
       };
+      // the clock (footer and clock screen): white with Footer colour "White + clock" (dark on a light background)
+      const Color clkc = id(footer_colour).active_index().value_or(0) == 2 ? (id(bg_col).r > 200 ? Color(26, 26, 26) : Color(255, 255, 255)) : amber;
       auto draw_bigclock = [&]() {
         if (!tv) return;
         int hh = now.hour;
@@ -2716,20 +2718,20 @@ display:
         if (id(clock_12h).state) { ap = hh >= 12 ? "pm" : "am"; hh = hh % 12; if (hh == 0) hh = 12; }
         char cb[16];
         snprintf(cb, sizeof(cb), "%02d:%02d%s", hh, now.minute, ap);
-        it.printf(400, 105, F_BIG[fi], amber, TextAlign::CENTER, "%s", cb);
+        it.printf(400, 105, F_BIG[fi], clkc, TextAlign::CENTER, "%s", cb);
         std::string ds = now.strftime("%A %d %B");
-        if (!wx_ok()) { it.print(400, 215, F_ROWL[fi], amber, TextAlign::CENTER, ds.c_str()); return; }
+        if (!wx_ok()) { it.print(400, 215, F_ROWL[fi], clkc, TextAlign::CENTER, ds.c_str()); return; }
         int dbx, dby, dw, dh, tw;
         it.get_text_bounds(0, 0, ds.c_str(), F_ROWL[fi], TextAlign::TOP_LEFT, &dbx, &dby, &dw, &dh);
         it.get_text_bounds(0, 0, id(wx_temp).c_str(), F_ROWL[fi], TextAlign::TOP_LEFT, &dbx, &dby, &tw, &dh);
         const int total = dw + 40 + 44 + 12 + tw + 12;
         int x = 400 - total / 2;
-        it.print(x, 215, F_ROWL[fi], amber, TextAlign::CENTER_LEFT, ds.c_str());
+        it.print(x, 215, F_ROWL[fi], clkc, TextAlign::CENTER_LEFT, ds.c_str());
         x += dw + 40;
-        draw_wx(x + 22, 215, 44, id(wx_cond), amber);
+        draw_wx(x + 22, 215, 44, id(wx_cond), clkc);
         x += 44 + 12;
-        it.print(x, 215, F_ROWL[fi], amber, TextAlign::CENTER_LEFT, id(wx_temp).c_str());
-        it.circle(x + tw + 7, 215 - 14, 4, amber); it.circle(x + tw + 7, 215 - 14, 3, amber);   // degree sign
+        it.print(x, 215, F_ROWL[fi], clkc, TextAlign::CENTER_LEFT, id(wx_temp).c_str());
+        it.circle(x + tw + 7, 215 - 14, 4, clkc); it.circle(x + tw + 7, 215 - 14, 3, clkc);   // degree sign
       };
       // Platform layout / clock screen: the trains are collected first, then the first one you can still catch is shown
       struct NextTrain {
@@ -3658,7 +3660,7 @@ display:
         info = pb;
         infoc = amber;
       }
-      const Color footc = (id(footer_colour).active_index().value_or(0) == 1) ? (id(bg_col).r > 200 ? Color(26, 26, 26) : Color(255, 255, 255)) : amber;   // logo and station name (dark on a light background)
+      const Color footc = (id(footer_colour).active_index().value_or(0) >= 1) ? (id(bg_col).r > 200 ? Color(26, 26, 26) : Color(255, 255, 255)) : amber;   // logo and station name (dark on a light background)
       std::string foot = STATION_NAMES[si];
       if (id(layout_select).active_index().value_or(0) == 3 && !id(plat_filter).state.empty() && !detail) foot += "  Platform " + id(plat_filter).state;
       if (info.empty() && (HDR == 0 || view != 0)) {
@@ -3720,7 +3722,7 @@ display:
         int kbx, kby, kbw, kbh;
         it.get_text_bounds(784, fb, cb, F_CLK[fi], TextAlign::BASELINE_RIGHT, &kbx, &kby, &kbw, &kbh);
         clk_left = kbx;
-        it.printf(784, fb, F_CLK[fi], amber, TextAlign::BASELINE_RIGHT, "%s", cb);
+        it.printf(784, fb, F_CLK[fi], clkc, TextAlign::BASELINE_RIGHT, "%s", cb);
       }
       id(msg_icon_x) = -1;
       if (id(msg_n) > 0 && !detail && !switching && id(msg_scroll).active_index().value_or(3) != 0) {   // not when Hidden
@@ -3755,10 +3757,10 @@ display:
         int tbx, tby, tbw, tbh;
         it.get_text_bounds(0, 0, tt.c_str(), F_SUB[fi], TextAlign::TOP_LEFT, &tbx, &tby, &tbw, &tbh);
         const int tr = clk_left - 30;                              // right edge of the number
-        it.print(tr, fb, F_SUB[fi], amber, TextAlign::BASELINE_RIGHT, tt.c_str());
-        it.circle(tr + 6, fb - 21, 3, amber); it.circle(tr + 6, fb - 21, 2, amber);   // degree sign
+        it.print(tr, fb, F_SUB[fi], clkc, TextAlign::BASELINE_RIGHT, tt.c_str());
+        it.circle(tr + 6, fb - 21, 3, clkc); it.circle(tr + 6, fb - 21, 2, clkc);   // degree sign
         const int icx = tr - tbw - 20;
-        draw_wx(icx, fb - 11, 28, id(wx_cond), amber);
+        draw_wx(icx, fb - 11, 28, id(wx_cond), clkc);
         clk_left = icx - 18;
       }
       int info_left = clk_left;
