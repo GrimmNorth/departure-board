@@ -1195,6 +1195,9 @@ touchscreen:
     on_update:
       - lambda: |-
           if (id(tap_pending) && !touches.empty()) { id(tap_xl) = touches[0].x; id(tap_yl) = touches[0].y; }
+          // a finger held on the departures: redraw every 150 ms so the hold bar moves smoothly
+          static uint32_t hold_draw = 0;
+          if (id(tap_pending) && id(ui_screen) == 0 && millis() - hold_draw >= 150) { hold_draw = millis(); id(main_display).update(); }
           if (id(tap_pending) && id(ui_screen) == 0 && millis() - id(tap_t0) >= 700 &&
               std::abs(id(tap_xl) - id(tap_x0)) < 30 && std::abs(id(tap_yl) - id(tap_y0)) < 30 && id(tap_y0) < 406) {
             id(tap_pending) = false;
@@ -3548,6 +3551,23 @@ display:
           id(flash_slot) = -1;
           if (id(pending_detail) > 0) { id(detail_train) = id(pending_detail); id(ui_screen) = 2; id(last_fresh) = millis(); }
           id(pending_detail) = 0;
+        }
+      }
+      // finger down on a train: outline the row straight away, and fill a bar along its bottom while it's held,
+      // so you can see a press and hold making it a favourite (the favourite is set at 0.7 s)
+      if (id(tap_pending) && id(ui_screen) == 0 && view == 0 && !detail && id(flash_slot) < 0 && id(tap_y0) < 406 &&
+          id(layout_select).active_index().value_or(0) != 3 &&
+          std::abs(id(tap_xl) - id(tap_x0)) < 30 && std::abs(id(tap_yl) - id(tap_y0)) < 30) {
+        int sl = -1;
+        for (int i = 0; i < 10; i++) { if (id(slot_train)[i] == 0) break; if (id(tap_y0) < id(slot_ybot)[i]) { sl = i; break; } }
+        if (sl >= 0) {
+          const int top = sl > 0 ? id(slot_ybot)[sl - 1] : 6 + HDR;
+          const int bot = id(slot_ybot)[sl];
+          if (bot > top + 6) {
+            it.rectangle(10, top, 780, bot - top, hilite);
+            const uint32_t held = millis() - id(tap_t0);
+            if (held >= 150) it.filled_rectangle(10, bot - 4, (int) (780 * std::min<uint32_t>(held, 700) / 700), 4, hilite);
+          }
         }
       }
       // nothing to show: say why
