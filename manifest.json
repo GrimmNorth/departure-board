@@ -1,16 +1,16 @@
 {
   "name": "UK Departure Board",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "releases/departure-board-2.4.1.factory.bin", "offset": 0 }
+        { "path": "releases/departure-board-2.4.2.factory.bin", "offset": 0 }
       ],
       "ota": {
-        "md5": "cd6aaeb5b8ef6751b940086344b4e3f5",
-        "path": "https://grimmnorth.github.io/departure-board/releases/departure-board-2.4.1.ota.bin",
-        "summary": "Security: updates only from GitHub, setup hotspot waits 10 minutes"
+        "md5": "d380dcc42ab97ba218e3b8abbffba0b7",
+        "path": "https://grimmnorth.github.io/departure-board/releases/departure-board-2.4.2.ota.bin",
+        "summary": "White clock option, daytime no-trains wording, touch feedback"
       }
     }
   ]
