@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.2 - 2026-12-21 (beta)
+- Footer colour has a third option, *White + clock*: the clock (in the footer and on the clock screen) and the weather beside it turn white as well as the logo and station name
+- When there are no trains to show, the clock screen says *No trains due at the moment* during the day, and *No more trains tonight* only from 8pm. On days with no service, such as Christmas Day, it no longer says "tonight" all day
+- Touching a train outlines it straight away, and a bar fills along the bottom of the row while you hold, so you can see a press and hold making it a favourite
+
 ## 2.4.1 - 2026-12-10 (beta)
 - Security: once the board has been set up, its setup hotspot (*Departure-Board*) only opens after 10 minutes without Wi-Fi, instead of 1 minute, so a router restart or a short Wi-Fi drop no longer opens it. A new board still opens it straight away
 - Security: the board no longer accepts firmware over the local network. Updates come only from the project's GitHub page, as before for everyone using the install page; anyone on your network could otherwise have installed their own firmware. A release that doesn't start properly still rolls back on its own. To install a test build by hand, use the install page and a USB cable
