@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.4.2 - 2026-12-21 (beta)
 - Footer colour has a third option, *White + clock*: the clock (in the footer and on the clock screen) and the weather beside it turn white as well as the logo and station name
 - When there are no trains to show, the clock screen says *No trains due at the moment* during the day, and *No more trains tonight* only from 8pm. On days with no service, such as Christmas Day, it no longer says "tonight" all day
 - Touching a train outlines it straight away, and a bar fills along the bottom of the row while you hold, so you can see a press and hold making it a favourite
