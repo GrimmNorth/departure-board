@@ -3586,12 +3586,14 @@ display:
           h2 = "At a busy station, a route works better";
           waiting = true;
         } else {
-          l1 = "No more trains"; l2 = "tonight"; big = true;
+          big = true;
+          // late on it's the end of the day; earlier there may just be a gap, or no service today (Christmas Day, strikes)
+          l1 = (!tv || now.hour >= 20 || now.hour < 4) ? "No more trains tonight" : "No trains due at the moment";
         }
         if (big) {
           // nothing more today: big clock with the message underneath
           draw_bigclock();
-          it.printf(400, 300, F_ROWL[fi], amber, TextAlign::CENTER, "No more trains tonight");
+          it.print(400, 300, F_ROWL[fi], amber, TextAlign::CENTER, l1.c_str());
         } else {
           if (setup_scr) draw_logo(400, 30, 6, 2, 2, amber, band_col, 0);
           // which step of the setup guide helps here ("" = no QR code)

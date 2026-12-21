@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Footer colour has a third option, *White + clock*: the clock (in the footer and on the clock screen) and the weather beside it turn white as well as the logo and station name
+- When there are no trains to show, the clock screen says *No trains due at the moment* during the day, and *No more trains tonight* only from 8pm. On days with no service, such as Christmas Day, it no longer says "tonight" all day
 
 ## 2.4.1 - 2026-12-10 (beta)
 - Security: once the board has been set up, its setup hotspot (*Departure-Board*) only opens after 10 minutes without Wi-Fi, instead of 1 minute, so a router restart or a short Wi-Fi drop no longer opens it. A new board still opens it straight away
